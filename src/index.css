@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+ @plugin "daisyui" {
+  
+ }
+
+.urbanist {
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+
+
+/* ===== MARQUEE ANIMATION ===== */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--speed, 20s) linear infinite;
+}
+
+/* ===== HOVER PAUSE ===== */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ===== 3D DEPTH EFFECT ===== */
+.marquee-item {
+  transform: perspective(600px) rotateY(0deg);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.marquee-item:hover {
+  transform: perspective(600px) rotateY(10deg) scale(1.1);
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+}
+
+/* ===== FADE EDGE (Apple style) ===== */
+.fade-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  background: linear-gradient(to right, white, transparent);
+  z-index: 10;
+}
+
+.fade-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  background: linear-gradient(to left, white, transparent);
+  z-index: 10;
+}
